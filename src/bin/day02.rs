@@ -16,7 +16,8 @@ fn main() -> Result<(), Box<dyn Error>> {
 
     let mut pointer: char = 'r';
     let mut travelled_distance: i32 = 0;
-    for instruction in instructions {
+
+    for &instruction in &instructions {
         if pointer == instruction {
             travelled_distance += 6;
             continue;
@@ -39,7 +40,17 @@ fn main() -> Result<(), Box<dyn Error>> {
         pointer = instruction;
     }
 
+    let last_offset = instructions
+        .iter()
+        .map(|color| ((7 - color_values[color]) % 6) as usize)
+        .max()
+        .unwrap_or(0);
+
+    let rearranged_distance = 6 * instructions.len() - last_offset;
+
+
     println!("Travelled distance: {}", travelled_distance);
+    println!("Rearranged distance: {}", rearranged_distance);
 
     Ok(())
 }
